@@ -1,0 +1,51 @@
+{
+  "train_period": "2024-01-01 to 2024-01-24",
+  "test_period": "2024-01-25 to 2024-01-31",
+  "train_rows": 115200,
+  "test_rows": 33600,
+  "active_zones": 200,
+  "primary_model": "xgboost",
+  "lstm_adopted_as_primary": false,
+  "benchmarks": [
+    {
+      "id": "xgboost",
+      "model": "XGBoost Regressor",
+      "mae": 3.25,
+      "rmse": 9.67,
+      "r2": 0.9663,
+      "latency_ms": 1.9,
+      "status": "Trained & Active",
+      "scope": "All 200 active zones"
+    },
+    {
+      "id": "random_forest",
+      "model": "Random Forest (80 trees)",
+      "mae": 3.36,
+      "rmse": 10.31,
+      "r2": 0.9617,
+      "latency_ms": 15.8,
+      "status": "Trained & Ready",
+      "scope": "All 200 active zones"
+    },
+    {
+      "id": "lstm",
+      "model": "LSTM Sequence (PyTorch 24h)",
+      "mae": 14.77,
+      "rmse": 23.96,
+      "r2": 0.9244,
+      "latency_ms": 1,
+      "scope": "Top 40 high-volume zones (24h window)",
+      "status": "Evaluated (Optional)"
+    },
+    {
+      "id": "baseline",
+      "model": "Historical Zone-Hour Mean",
+      "mae": 4.45,
+      "rmse": 14.58,
+      "r2": 0.9234,
+      "latency_ms": 1,
+      "status": "Reference Baseline",
+      "scope": "All 200 active zones"
+    }
+  ]
+}

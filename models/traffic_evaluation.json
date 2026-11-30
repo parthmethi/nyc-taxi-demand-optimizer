@@ -1,0 +1,7 @@
+{
+  "records": 375,
+  "corridors": 6,
+  "corridor_mae_min": 2.76,
+  "corridor_rmse_min": 3.87,
+  "mean_congestion_ratio": 1.44
+}

@@ -1,0 +1,11 @@
+{
+  "total_windows_evaluated": 40737,
+  "contamination_rate_pct": "2.5%",
+  "total_flagged_anomalies": 1019,
+  "stored_top_anomalies": 250,
+  "breakdown": {
+    "Demand Surge": 143,
+    "Demand Drop": 89,
+    "Travel-Time Spike": 18
+  }
+}
