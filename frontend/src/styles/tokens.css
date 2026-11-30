@@ -1,0 +1,103 @@
+:root {
+  color-scheme: light;
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.2rem;
+  --text-xl: 1.44rem;
+  --text-2xl: 1.728rem;
+  --text-3xl: 2.074rem;
+  --text-display-s: 1.44rem;
+  --text-display: 1.728rem;
+  --text-section: 1.2rem;
+  --text-title: 1rem;
+  --text-lead: 1rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  /* Apple HIG neutral and surface tokens in OKLCH (derived from apple.com spec) */
+  --color-paper: oklch(97.0% 0.005 260);
+  --color-paper-2: oklch(94.6% 0.007 265);
+  --color-paper-3: oklch(98.9% 0.005 260);
+  --color-ink: oklch(21.0% 0.005 265);
+  --color-ink-2: oklch(32.5% 0.006 265);
+  --color-muted: oklch(49.2% 0.008 265);
+  --color-rule: oklch(89.5% 0.007 260);
+  --color-rule-strong: oklch(78.0% 0.009 260);
+
+  /* Apple Blue interactive signal (#0068d1 / #0071e3 family, >=4.8:1 contrast on light) */
+  --color-accent: oklch(52.5% 0.19 253);
+  --color-accent-hover: oklch(55.4% 0.193 253);
+  --color-accent-active: oklch(48.0% 0.185 253);
+  --color-accent-soft: oklch(94.5% 0.032 253);
+  --color-accent-ink: oklch(98.8% 0.005 260);
+  --color-focus: oklch(54.0% 0.20 253);
+
+  /* Semantic system states (used strictly for connection health, imbalances, anomalies) */
+  --color-success: oklch(44.5% 0.135 150);
+  --color-success-soft: oklch(94.5% 0.032 150);
+  --color-warning: oklch(45.0% 0.130 62);
+  --color-warning-soft: oklch(95.2% 0.034 72);
+  --color-error: oklch(48.0% 0.185 27);
+  --color-error-soft: oklch(95.0% 0.034 25);
+
+  /* Chart & Choropleth lightness ramp on Apple blue + semantic imbalance scale */
+  --color-chart-primary: oklch(52.5% 0.19 253);
+  --color-chart-secondary: oklch(64.0% 0.14 253);
+  --color-chart-tertiary: oklch(75.5% 0.08 253);
+  --color-chart-baseline: oklch(56.0% 0.012 260);
+  --color-map-low: oklch(93.5% 0.025 253);
+  --color-map-mid: oklch(78.0% 0.105 253);
+  --color-map-high: oklch(62.0% 0.165 253);
+  --color-map-peak: oklch(48.0% 0.195 253);
+
+  /* Translucent Apple toolbar glass + subtle elevation */
+  --color-glass: oklch(97.8% 0.005 260 / 0.84);
+  --shadow-card: 0 1px 2px oklch(20% 0.008 260 / 0.05), 0 0 0 1px oklch(25% 0.008 260 / 0.05);
+  --shadow-sheet: 0 4px 18px oklch(20% 0.008 260 / 0.06), 0 0 0 1px oklch(25% 0.008 260 / 0.06);
+
+  --font-display: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-outlier: var(--font-mono);
+
+  --display-weight: 600;
+  --tracking-display: -0.022em;
+  --radius-control: 8px;
+  --radius-card: 14px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+
+  --container: 1440px;
+  --gutter: 32px;
+  --gap-columns: 24px;
+  --section-gap-s: 40px;
+  --section-gap: 64px;
+  --section-gap-l: 96px;
+  --toolbar-height: 60px;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+}
