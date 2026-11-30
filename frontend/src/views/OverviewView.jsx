@@ -226,8 +226,8 @@ export default function OverviewView({
           </div>
 
           <div className="chart-box">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={hourlyTrend} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+            <ResponsiveContainer width="100%" height={290} minWidth={260}>
+              <AreaChart data={hourlyTrend} margin={{ top: 8, right: 20, left: 0, bottom: 0 }}>
                 <CartesianGrid stroke="var(--color-rule)" vertical={false} />
                 <XAxis
                   dataKey="hourLabel"
@@ -296,8 +296,8 @@ export default function OverviewView({
           </div>
 
           <div className="chart-box">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={boroughSummary} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+            <ResponsiveContainer width="100%" height={290} minWidth={260}>
+              <BarChart data={boroughSummary} margin={{ top: 8, right: 20, left: 0, bottom: 0 }}>
                 <CartesianGrid stroke="var(--color-rule)" vertical={false} />
                 <XAxis
                   dataKey="borough"
@@ -337,32 +337,39 @@ export default function OverviewView({
           </div>
         </div>
 
-        <div className="table-wrap">
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Origin zone</th>
-                <th>Destination zone</th>
-                <th className="num">Trip volume</th>
-                <th className="num">Mean time</th>
-                <th className="num">Distance</th>
-                <th className="num">Mean fare</th>
-              </tr>
-            </thead>
-            <tbody>
-              {corridors.map((c) => (
-                <tr key={`${c.originId}-${c.destId}`}>
-                  <td>{c.originZone}</td>
-                  <td>{c.destZone}</td>
-                  <td className="num">{c.trips.toLocaleString('en-US')}</td>
-                  <td className="num">{c.avgMin} min</td>
-                  <td className="num">{c.avgKm} km</td>
-                  <td className="num">${c.avgFare.toFixed(2)}</td>
+        {corridors.length === 0 ? (
+          <div className="empty-state">
+            <h3>No origin-destination corridors match this filter</h3>
+            <p>Select All NYC or Manhattan to inspect the highest-volume cross-zone corridors.</p>
+          </div>
+        ) : (
+          <div className="table-wrap">
+            <table className="data-table">
+              <thead>
+                <tr>
+                  <th>Origin zone</th>
+                  <th>Destination zone</th>
+                  <th className="num">Trip volume</th>
+                  <th className="num">Mean time</th>
+                  <th className="num">Distance</th>
+                  <th className="num">Mean fare</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {corridors.map((c) => (
+                  <tr key={`${c.originId}-${c.destId}`}>
+                    <td>{c.originZone}</td>
+                    <td>{c.destZone}</td>
+                    <td className="num">{c.trips.toLocaleString('en-US')}</td>
+                    <td className="num">{c.avgMin} min</td>
+                    <td className="num">{c.avgKm} km</td>
+                    <td className="num">${c.avgFare.toFixed(2)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </section>
     </>
   );

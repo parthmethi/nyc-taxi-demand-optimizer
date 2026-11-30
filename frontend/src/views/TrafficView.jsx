@@ -54,8 +54,12 @@ export default function TrafficView({
         </div>
         <div className="metric-cell">
           <span className="metric-label">Flagged anomaly windows</span>
-          <span className="metric-value">{data.anomalies.length}</span>
-          <span className="metric-qualifier">Surges, drops, and speed shocks</span>
+          <span className="metric-value">
+            {(data.metrics.flaggedWindows || data.anomalies.length).toLocaleString('en-US')}
+          </span>
+          <span className="metric-qualifier">
+            Showing top {data.anomalies.length} surges, drops, and speed shocks
+          </span>
         </div>
         <div className="metric-cell">
           <span className="metric-label">Isolation Forest contamination</span>
@@ -87,8 +91,8 @@ export default function TrafficView({
           </div>
 
           <div className="chart-box">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={data.corridorSeries} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+            <ResponsiveContainer width="100%" height={290} minWidth={260}>
+              <LineChart data={data.corridorSeries} margin={{ top: 8, right: 20, left: 0, bottom: 0 }}>
                 <CartesianGrid stroke="var(--color-rule)" vertical={false} />
                 <XAxis
                   dataKey="hourLabel"
@@ -152,8 +156,8 @@ export default function TrafficView({
           </div>
 
           <div className="chart-box">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={data.corridorSeries} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
+            <ResponsiveContainer width="100%" height={290} minWidth={260}>
+              <LineChart data={data.corridorSeries} margin={{ top: 8, right: 20, left: 0, bottom: 0 }}>
                 <CartesianGrid stroke="var(--color-rule)" vertical={false} />
                 <XAxis
                   dataKey="hourLabel"
