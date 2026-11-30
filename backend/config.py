@@ -40,7 +40,8 @@ def configure_spark_env() -> None:
     os.environ["PYSPARK_DRIVER_PYTHON"] = py_exec
     os.environ["SPARK_HOME"] = str(Path(pyspark.__file__).resolve().parent)
 
-    if not os.environ.get("JAVA_HOME"):
+    current_java = os.environ.get("JAVA_HOME", "")
+    if not current_java or not Path(current_java).exists():
         candidates = [
             r"C:\Program Files\Java\jdk-24",
             r"C:\Program Files\Java\jdk-21",
@@ -51,7 +52,7 @@ def configure_spark_env() -> None:
                 os.environ["JAVA_HOME"] = _win_short_path(c)
                 break
     elif os.name == "nt":
-        os.environ["JAVA_HOME"] = _win_short_path(os.environ["JAVA_HOME"])
+        os.environ["JAVA_HOME"] = _win_short_path(current_java)
 
 
 def ensure_directories() -> None:

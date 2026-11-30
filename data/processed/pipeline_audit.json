@@ -1,0 +1,19 @@
+{
+  "pipeline": "PySpark Phase 2 Spatial & Mobility Aggregation",
+  "spark_version": "4.3.0",
+  "elapsed_seconds": 56.03,
+  "raw_records": 2964624,
+  "valid_records_after_rules": 2684089,
+  "cleaned_deduplicated_records": 2684089,
+  "invalid_filtered": 280535,
+  "duplicates_removed": 0,
+  "retention_pct": 90.54,
+  "outputs": {
+    "zone_hourly_demand.parquet": 66907,
+    "zone_summary.parquet": 263,
+    "hourly_profile.parquet": 210,
+    "borough_summary.parquet": 6,
+    "od_corridors.parquet": 100,
+    "traffic_hourly.parquet": 375
+  }
+}

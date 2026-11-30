@@ -1,0 +1,217 @@
+event_date,event_hour,LocationID,event_type,event_name
+2024-01-03,21,186,msg_event,Madison Square Garden Arena Exit
+2024-01-03,22,186,msg_event,Madison Square Garden Arena Exit
+2024-01-03,23,186,msg_event,Madison Square Garden Arena Exit
+2024-01-05,21,186,msg_event,Madison Square Garden Arena Exit
+2024-01-05,22,186,msg_event,Madison Square Garden Arena Exit
+2024-01-05,23,186,msg_event,Madison Square Garden Arena Exit
+2024-01-06,21,186,msg_event,Madison Square Garden Arena Exit
+2024-01-06,22,186,msg_event,Madison Square Garden Arena Exit
+2024-01-06,23,186,msg_event,Madison Square Garden Arena Exit
+2024-01-08,21,186,msg_event,Madison Square Garden Arena Exit
+2024-01-08,22,186,msg_event,Madison Square Garden Arena Exit
+2024-01-08,23,186,msg_event,Madison Square Garden Arena Exit
+2024-01-11,21,186,msg_event,Madison Square Garden Arena Exit
+2024-01-11,22,186,msg_event,Madison Square Garden Arena Exit
+2024-01-11,23,186,msg_event,Madison Square Garden Arena Exit
+2024-01-13,21,186,msg_event,Madison Square Garden Arena Exit
+2024-01-13,22,186,msg_event,Madison Square Garden Arena Exit
+2024-01-13,23,186,msg_event,Madison Square Garden Arena Exit
+2024-01-15,21,186,msg_event,Madison Square Garden Arena Exit
+2024-01-15,22,186,msg_event,Madison Square Garden Arena Exit
+2024-01-15,23,186,msg_event,Madison Square Garden Arena Exit
+2024-01-17,21,186,msg_event,Madison Square Garden Arena Exit
+2024-01-17,22,186,msg_event,Madison Square Garden Arena Exit
+2024-01-17,23,186,msg_event,Madison Square Garden Arena Exit
+2024-01-19,21,186,msg_event,Madison Square Garden Arena Exit
+2024-01-19,22,186,msg_event,Madison Square Garden Arena Exit
+2024-01-19,23,186,msg_event,Madison Square Garden Arena Exit
+2024-01-21,21,186,msg_event,Madison Square Garden Arena Exit
+2024-01-21,22,186,msg_event,Madison Square Garden Arena Exit
+2024-01-21,23,186,msg_event,Madison Square Garden Arena Exit
+2024-01-23,21,186,msg_event,Madison Square Garden Arena Exit
+2024-01-23,22,186,msg_event,Madison Square Garden Arena Exit
+2024-01-23,23,186,msg_event,Madison Square Garden Arena Exit
+2024-01-25,21,186,msg_event,Madison Square Garden Arena Exit
+2024-01-25,22,186,msg_event,Madison Square Garden Arena Exit
+2024-01-25,23,186,msg_event,Madison Square Garden Arena Exit
+2024-01-27,21,186,msg_event,Madison Square Garden Arena Exit
+2024-01-27,22,186,msg_event,Madison Square Garden Arena Exit
+2024-01-27,23,186,msg_event,Madison Square Garden Arena Exit
+2024-01-29,21,186,msg_event,Madison Square Garden Arena Exit
+2024-01-29,22,186,msg_event,Madison Square Garden Arena Exit
+2024-01-29,23,186,msg_event,Madison Square Garden Arena Exit
+2024-01-30,21,186,msg_event,Madison Square Garden Arena Exit
+2024-01-30,22,186,msg_event,Madison Square Garden Arena Exit
+2024-01-30,23,186,msg_event,Madison Square Garden Arena Exit
+2024-01-02,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-02,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-03,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-03,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-04,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-04,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-05,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-05,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-06,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-06,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-07,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-07,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-09,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-09,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-10,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-10,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-11,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-11,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-12,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-12,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-13,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-13,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-14,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-14,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-16,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-16,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-17,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-17,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-18,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-18,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-19,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-19,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-20,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-20,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-21,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-21,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-23,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-23,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-24,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-24,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-25,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-25,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-26,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-26,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-27,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-27,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-28,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-28,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-30,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-30,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-31,22,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-31,23,230,theatre_exit,Broadway Curtain Exit Window
+2024-01-01,10,132,holiday,New Year Holiday Travel
+2024-01-01,11,132,holiday,New Year Holiday Travel
+2024-01-01,12,132,holiday,New Year Holiday Travel
+2024-01-01,13,132,holiday,New Year Holiday Travel
+2024-01-01,14,132,holiday,New Year Holiday Travel
+2024-01-01,15,132,holiday,New Year Holiday Travel
+2024-01-01,16,132,holiday,New Year Holiday Travel
+2024-01-01,17,132,holiday,New Year Holiday Travel
+2024-01-01,18,132,holiday,New Year Holiday Travel
+2024-01-01,19,132,holiday,New Year Holiday Travel
+2024-01-01,20,132,holiday,New Year Holiday Travel
+2024-01-01,21,132,holiday,New Year Holiday Travel
+2024-01-01,10,138,holiday,New Year Holiday Travel
+2024-01-01,11,138,holiday,New Year Holiday Travel
+2024-01-01,12,138,holiday,New Year Holiday Travel
+2024-01-01,13,138,holiday,New Year Holiday Travel
+2024-01-01,14,138,holiday,New Year Holiday Travel
+2024-01-01,15,138,holiday,New Year Holiday Travel
+2024-01-01,16,138,holiday,New Year Holiday Travel
+2024-01-01,17,138,holiday,New Year Holiday Travel
+2024-01-01,18,138,holiday,New Year Holiday Travel
+2024-01-01,19,138,holiday,New Year Holiday Travel
+2024-01-01,20,138,holiday,New Year Holiday Travel
+2024-01-01,21,138,holiday,New Year Holiday Travel
+2024-01-01,10,161,holiday,New Year Holiday Travel
+2024-01-01,11,161,holiday,New Year Holiday Travel
+2024-01-01,12,161,holiday,New Year Holiday Travel
+2024-01-01,13,161,holiday,New Year Holiday Travel
+2024-01-01,14,161,holiday,New Year Holiday Travel
+2024-01-01,15,161,holiday,New Year Holiday Travel
+2024-01-01,16,161,holiday,New Year Holiday Travel
+2024-01-01,17,161,holiday,New Year Holiday Travel
+2024-01-01,18,161,holiday,New Year Holiday Travel
+2024-01-01,19,161,holiday,New Year Holiday Travel
+2024-01-01,20,161,holiday,New Year Holiday Travel
+2024-01-01,21,161,holiday,New Year Holiday Travel
+2024-01-01,10,162,holiday,New Year Holiday Travel
+2024-01-01,11,162,holiday,New Year Holiday Travel
+2024-01-01,12,162,holiday,New Year Holiday Travel
+2024-01-01,13,162,holiday,New Year Holiday Travel
+2024-01-01,14,162,holiday,New Year Holiday Travel
+2024-01-01,15,162,holiday,New Year Holiday Travel
+2024-01-01,16,162,holiday,New Year Holiday Travel
+2024-01-01,17,162,holiday,New Year Holiday Travel
+2024-01-01,18,162,holiday,New Year Holiday Travel
+2024-01-01,19,162,holiday,New Year Holiday Travel
+2024-01-01,20,162,holiday,New Year Holiday Travel
+2024-01-01,21,162,holiday,New Year Holiday Travel
+2024-01-01,10,186,holiday,New Year Holiday Travel
+2024-01-01,11,186,holiday,New Year Holiday Travel
+2024-01-01,12,186,holiday,New Year Holiday Travel
+2024-01-01,13,186,holiday,New Year Holiday Travel
+2024-01-01,14,186,holiday,New Year Holiday Travel
+2024-01-01,15,186,holiday,New Year Holiday Travel
+2024-01-01,16,186,holiday,New Year Holiday Travel
+2024-01-01,17,186,holiday,New Year Holiday Travel
+2024-01-01,18,186,holiday,New Year Holiday Travel
+2024-01-01,19,186,holiday,New Year Holiday Travel
+2024-01-01,20,186,holiday,New Year Holiday Travel
+2024-01-01,21,186,holiday,New Year Holiday Travel
+2024-01-15,10,132,holiday,MLK Day Holiday
+2024-01-15,11,132,holiday,MLK Day Holiday
+2024-01-15,12,132,holiday,MLK Day Holiday
+2024-01-15,13,132,holiday,MLK Day Holiday
+2024-01-15,14,132,holiday,MLK Day Holiday
+2024-01-15,15,132,holiday,MLK Day Holiday
+2024-01-15,16,132,holiday,MLK Day Holiday
+2024-01-15,17,132,holiday,MLK Day Holiday
+2024-01-15,18,132,holiday,MLK Day Holiday
+2024-01-15,19,132,holiday,MLK Day Holiday
+2024-01-15,20,132,holiday,MLK Day Holiday
+2024-01-15,21,132,holiday,MLK Day Holiday
+2024-01-15,10,138,holiday,MLK Day Holiday
+2024-01-15,11,138,holiday,MLK Day Holiday
+2024-01-15,12,138,holiday,MLK Day Holiday
+2024-01-15,13,138,holiday,MLK Day Holiday
+2024-01-15,14,138,holiday,MLK Day Holiday
+2024-01-15,15,138,holiday,MLK Day Holiday
+2024-01-15,16,138,holiday,MLK Day Holiday
+2024-01-15,17,138,holiday,MLK Day Holiday
+2024-01-15,18,138,holiday,MLK Day Holiday
+2024-01-15,19,138,holiday,MLK Day Holiday
+2024-01-15,20,138,holiday,MLK Day Holiday
+2024-01-15,21,138,holiday,MLK Day Holiday
+2024-01-15,10,161,holiday,MLK Day Holiday
+2024-01-15,11,161,holiday,MLK Day Holiday
+2024-01-15,12,161,holiday,MLK Day Holiday
+2024-01-15,13,161,holiday,MLK Day Holiday
+2024-01-15,14,161,holiday,MLK Day Holiday
+2024-01-15,15,161,holiday,MLK Day Holiday
+2024-01-15,16,161,holiday,MLK Day Holiday
+2024-01-15,17,161,holiday,MLK Day Holiday
+2024-01-15,18,161,holiday,MLK Day Holiday
+2024-01-15,19,161,holiday,MLK Day Holiday
+2024-01-15,20,161,holiday,MLK Day Holiday
+2024-01-15,21,161,holiday,MLK Day Holiday
+2024-01-15,10,162,holiday,MLK Day Holiday
+2024-01-15,11,162,holiday,MLK Day Holiday
+2024-01-15,12,162,holiday,MLK Day Holiday
+2024-01-15,13,162,holiday,MLK Day Holiday
+2024-01-15,14,162,holiday,MLK Day Holiday
+2024-01-15,15,162,holiday,MLK Day Holiday
+2024-01-15,16,162,holiday,MLK Day Holiday
+2024-01-15,17,162,holiday,MLK Day Holiday
+2024-01-15,18,162,holiday,MLK Day Holiday
+2024-01-15,19,162,holiday,MLK Day Holiday
+2024-01-15,20,162,holiday,MLK Day Holiday
+2024-01-15,21,162,holiday,MLK Day Holiday
+2024-01-15,10,186,holiday,MLK Day Holiday
+2024-01-15,11,186,holiday,MLK Day Holiday
+2024-01-15,12,186,holiday,MLK Day Holiday
+2024-01-15,13,186,holiday,MLK Day Holiday
+2024-01-15,14,186,holiday,MLK Day Holiday
+2024-01-15,15,186,holiday,MLK Day Holiday
+2024-01-15,16,186,holiday,MLK Day Holiday
+2024-01-15,17,186,holiday,MLK Day Holiday
+2024-01-15,18,186,holiday,MLK Day Holiday
+2024-01-15,19,186,holiday,MLK Day Holiday
+2024-01-15,20,186,holiday,MLK Day Holiday
