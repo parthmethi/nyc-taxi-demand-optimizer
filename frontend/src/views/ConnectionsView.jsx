@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { fetchWithFallback, probeEndpoint } from '../api/client';
 
 export default function ConnectionsView({
   probeResults = [],
@@ -7,6 +8,22 @@ export default function ConnectionsView({
   geoAssetReady,
 }) {
   const [selectedEndpointId, setSelectedEndpointId] = useState('health');
+  const [replayProbe, setReplayProbe] = useState(null);
+  const [replaying, setReplaying] = useState(false);
+  const [activityLogs, setActivityLogs] = useState({ replayLogs: [], fleetSimulations: [] });
+
+  const loadActivityLogs = useCallback(async () => {
+    const res = await fetchWithFallback('/system/activity-logs', () => ({
+      connected: false,
+      replayLogs: [],
+      fleetSimulations: [],
+    }));
+    if (res.payload) setActivityLogs(res.payload);
+  }, []);
+
+  useEffect(() => {
+    loadActivityLogs();
+  }, [loadActivityLogs, probeResults]);
 
   const byId = new Map(probeResults.map((r) => [r.id, r]));
   const health = byId.get('health');
@@ -17,6 +34,25 @@ export default function ConnectionsView({
   const fleet = byId.get('fleet');
 
   const backendMeta = pipeline?.data || health?.data || null;
+  const kafkaLive = Boolean(backendMeta?.kafka?.connected);
+  const dbConnected = Boolean(backendMeta?.storage?.database);
+  const dbLabel = backendMeta?.storage?.is_postgres
+    ? 'Connected (PostgreSQL)'
+    : dbConnected
+    ? `Connected (SQLite ${backendMeta.storage.db_location || 'mobility.db'})`
+    : 'Not Connected';
+
+  async function handleKafkaReplayTest() {
+    setReplaying(true);
+    const res = await probeEndpoint('/streaming/replay', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: { batch_size: 50 },
+    });
+    setReplayProbe(res);
+    setReplaying(false);
+    loadActivityLogs();
+  }
 
   const layers = [
     {
@@ -26,7 +62,9 @@ export default function ConnectionsView({
       items: [
         {
           name: 'NYC Yellow Taxi Trip Records',
-          status: backendMeta?.sources?.taxi ? 'Connected' : 'Not Connected',
+          status: backendMeta?.sources?.taxi
+            ? `Connected (${Number(backendMeta.sources.taxi_records || 0).toLocaleString('en-US')} rows)`
+            : 'Not Connected',
           tone: backendMeta?.sources?.taxi ? 'is-connected' : 'is-offline',
         },
         {
@@ -36,12 +74,14 @@ export default function ConnectionsView({
         },
         {
           name: 'Weather & Special-Event Feeds',
-          status: backendMeta?.sources?.weather ? 'Connected' : 'Not Connected',
+          status: backendMeta?.sources?.weather
+            ? `Connected (${backendMeta.sources.weather_records}h / ${backendMeta.sources.events_records} ev)`
+            : 'Not Connected',
           tone: backendMeta?.sources?.weather ? 'is-connected' : 'is-offline',
         },
         {
-          name: 'Traffic Speed & Travel-Time Feed',
-          status: backendMeta?.sources?.traffic ? 'Connected' : 'Not Connected',
+          name: 'Traffic Corridor Baselines',
+          status: backendMeta?.sources?.traffic ? 'Connected (6 corridors)' : 'Not Connected',
           tone: backendMeta?.sources?.traffic ? 'is-connected' : 'is-offline',
         },
       ],
@@ -52,24 +92,19 @@ export default function ConnectionsView({
       phase: 'Phase 4',
       items: [
         {
+          name: 'Kafka Broker (127.0.0.1:9092)',
+          status: kafkaLive ? 'Connected (:9092)' : backendMeta ? 'Broker Offline (Replay Ready)' : 'Not Connected',
+          tone: kafkaLive ? 'is-connected' : backendMeta ? 'is-preview' : 'is-offline',
+        },
+        {
           name: 'Topic: nyc.taxi.trips',
-          status: backendMeta?.kafka?.connected ? 'Connected' : 'Not Connected',
-          tone: backendMeta?.kafka?.connected ? 'is-connected' : 'is-offline',
+          status: kafkaLive ? 'Streaming' : 'Broker Not Running',
+          tone: kafkaLive ? 'is-connected' : 'is-offline',
         },
         {
-          name: 'Topic: nyc.weather.updates',
-          status: backendMeta?.kafka?.connected ? 'Connected' : 'Not Connected',
-          tone: backendMeta?.kafka?.connected ? 'is-connected' : 'is-offline',
-        },
-        {
-          name: 'Topic: nyc.traffic.segments',
-          status: backendMeta?.kafka?.connected ? 'Connected' : 'Not Connected',
-          tone: backendMeta?.kafka?.connected ? 'is-connected' : 'is-offline',
-        },
-        {
-          name: 'Topic: nyc.city.events',
-          status: backendMeta?.kafka?.connected ? 'Connected' : 'Not Connected',
-          tone: backendMeta?.kafka?.connected ? 'is-connected' : 'is-offline',
+          name: 'Topics: weather, traffic, events',
+          status: kafkaLive ? 'Streaming (3 topics)' : 'Broker Not Running',
+          tone: kafkaLive ? 'is-connected' : 'is-offline',
         },
       ],
     },
@@ -79,18 +114,22 @@ export default function ConnectionsView({
       phase: 'Phase 2',
       items: [
         {
-          name: 'Spark Cleaning & Deduplication',
-          status: backendMeta?.spark?.ready ? 'Connected' : 'Not Connected',
+          name: 'PySpark Cleaning & Deduplication',
+          status: backendMeta?.spark?.ready
+            ? `Connected (Spark ${backendMeta.spark.version})`
+            : 'Not Connected',
           tone: backendMeta?.spark?.ready ? 'is-connected' : 'is-offline',
         },
         {
-          name: 'Spatial Zone Join & Temporal Features',
-          status: overview?.connected ? 'Connected' : 'Not Connected',
+          name: 'Cleaned Records & Spatial Join',
+          status: overview?.connected && backendMeta?.spark?.cleaned_records
+            ? `Connected (${Number(backendMeta.spark.cleaned_records).toLocaleString('en-US')} trips)`
+            : 'Not Connected',
           tone: overview?.connected ? 'is-connected' : 'is-offline',
         },
         {
           name: 'Parquet Analytical Warehouse',
-          status: backendMeta?.storage?.parquet ? 'Connected' : 'Not Connected',
+          status: backendMeta?.storage?.parquet ? 'Connected (6 tables)' : 'Not Connected',
           tone: backendMeta?.storage?.parquet ? 'is-connected' : 'is-offline',
         },
       ],
@@ -101,18 +140,22 @@ export default function ConnectionsView({
       phase: 'Phase 3',
       items: [
         {
-          name: 'Demand Forecast (RF & XGBoost)',
-          status: forecast?.connected ? 'Connected' : 'Preview Fallback',
-          tone: forecast?.connected ? 'is-connected' : 'is-preview',
+          name: 'Demand ML (XGBoost & Random Forest)',
+          status: forecast?.connected && backendMeta?.ml?.xgboost_ready
+            ? `Connected (R² ${backendMeta.ml.primary_r2})`
+            : 'Preview Fallback',
+          tone: forecast?.connected && backendMeta?.ml?.xgboost_ready ? 'is-connected' : 'is-preview',
         },
         {
           name: 'Traffic & Isolation Forest',
-          status: traffic?.connected ? 'Connected' : 'Preview Fallback',
-          tone: traffic?.connected ? 'is-connected' : 'is-preview',
+          status: traffic?.connected && backendMeta?.ml?.anomaly_ready
+            ? 'Connected (Trained)'
+            : 'Preview Fallback',
+          tone: traffic?.connected && backendMeta?.ml?.anomaly_ready ? 'is-connected' : 'is-preview',
         },
         {
           name: 'Supply-Demand & Fleet Scorer',
-          status: fleet?.connected ? 'Connected' : 'Preview Fallback',
+          status: fleet?.connected ? 'Connected (Rule Scorer)' : 'Preview Fallback',
           tone: fleet?.connected ? 'is-connected' : 'is-preview',
         },
       ],
@@ -124,13 +167,13 @@ export default function ConnectionsView({
       items: [
         {
           name: 'FastAPI Server (127.0.0.1:8000)',
-          status: health?.connected ? 'Connected' : 'Not Running',
+          status: health?.connected ? 'Connected (:8000)' : 'Not Running',
           tone: health?.connected ? 'is-connected' : 'is-offline',
         },
         {
-          name: 'PostgreSQL / Relational Store',
-          status: backendMeta?.storage?.database ? 'Connected' : 'Not Connected',
-          tone: backendMeta?.storage?.database ? 'is-connected' : 'is-offline',
+          name: 'Relational Store (SQLAlchemy)',
+          status: dbLabel,
+          tone: dbConnected ? 'is-connected' : 'is-offline',
         },
         {
           name: 'Vite Dev Proxy (/api/v1)',
@@ -177,21 +220,41 @@ export default function ConnectionsView({
           <span className="metric-qualifier">Real HTTP probe results against /api/v1</span>
         </div>
         <div className="metric-cell">
-          <span className="metric-label">Frontend spatial layer</span>
-          <span className="metric-value">{geoAssetReady ? '263 Zones' : 'Loading'}</span>
-          <span className="metric-qualifier">Official NYC TLC GeoJSON loaded locally</span>
-        </div>
-        <div className="metric-cell">
-          <span className="metric-label">Kafka streaming status</span>
+          <span className="metric-label">PySpark & Parquet warehouse</span>
           <span className="metric-value">
-            {backendMeta?.kafka?.connected ? 'Live' : 'Disconnected'}
+            {backendMeta?.spark?.cleaned_records
+              ? `${(backendMeta.spark.cleaned_records / 1e6).toFixed(2)}M trips`
+              : geoAssetReady
+              ? '263 Zones'
+              : 'Loading'}
           </span>
-          <span className="metric-qualifier">Historical replay topics pending Phase 4</span>
+          <span className="metric-qualifier">
+            {backendMeta?.spark?.ready
+              ? `Spark ${backendMeta.spark.version} warehouse active`
+              : 'Official NYC TLC GeoJSON loaded locally'}
+          </span>
         </div>
         <div className="metric-cell">
-          <span className="metric-label">Current build phase</span>
-          <span className="metric-value">Phase 1</span>
-          <span className="metric-qualifier">Frontend complete; backend phases queued</span>
+          <span className="metric-label">Kafka broker (:9092)</span>
+          <span className="metric-value">
+            {kafkaLive ? 'Live' : 'Offline'}
+          </span>
+          <span className="metric-qualifier">
+            {kafkaLive
+              ? 'Streaming across 4 historical topics'
+              : 'No :9092 broker running; replay client ready'}
+          </span>
+        </div>
+        <div className="metric-cell">
+          <span className="metric-label">Relational persistence</span>
+          <span className="metric-value">
+            {backendMeta?.storage?.is_postgres ? 'PostgreSQL' : dbConnected ? 'SQLite' : 'Offline'}
+          </span>
+          <span className="metric-qualifier">
+            {dbConnected
+              ? `${backendMeta.storage.tables?.length || 0} synced relational tables`
+              : 'Waiting for FastAPI startup'}
+          </span>
         </div>
       </section>
 
@@ -203,15 +266,36 @@ export default function ConnectionsView({
               Live status across Data Sources, Kafka, PySpark, ML Engine, FastAPI, and React UI.
             </p>
           </div>
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={onReprobe}
-            disabled={probing}
-          >
-            {probing ? 'Probing All Layers…' : 'Probe All Endpoints Now'}
-          </button>
+          <div className="provenance-actions">
+            <button
+              type="button"
+              className="btn"
+              onClick={handleKafkaReplayTest}
+              disabled={replaying}
+            >
+              {replaying ? 'Testing Kafka…' : 'Test Kafka Replay'}
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={onReprobe}
+              disabled={probing}
+            >
+              {probing ? 'Probing All Layers…' : 'Probe All Endpoints Now'}
+            </button>
+          </div>
         </div>
+
+        {replayProbe && (
+          <div className="notice-well" role="status">
+            <span>
+              <strong>Kafka Replay Check:</strong>{' '}
+              {replayProbe.connected && replayProbe.data
+                ? replayProbe.data.note
+                : 'FastAPI /api/v1/streaming/replay is unreachable right now.'}
+            </span>
+          </div>
+        )}
 
         <div className="layer-grid">
           {layers.map((layer) => (
@@ -339,6 +423,90 @@ export default function ConnectionsView({
             <div className="empty-state">
               <h3>No probe results recorded yet</h3>
               <p>Run the probe to verify live API endpoints.</p>
+            </div>
+          )}
+        </article>
+      </section>
+
+      <section className="split-equal" aria-label="Persisted Kafka replay and fleet dispatch logs">
+        <article className="sheet">
+          <div className="sheet-header">
+            <div className="sheet-title-group">
+              <h2>Kafka Replay Audit Log</h2>
+              <p className="sheet-caption">
+                Recent replay batch checks recorded in relational storage.
+              </p>
+            </div>
+          </div>
+          {activityLogs.replayLogs?.length ? (
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Mode</th>
+                    <th className="num">Published</th>
+                    <th>Detail</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {activityLogs.replayLogs.slice(0, 5).map((log) => (
+                    <tr key={log.id}>
+                      <td className="mono-code">#{log.id}</td>
+                      <td>{log.mode}</td>
+                      <td className="num">{log.recordsPublished}</td>
+                      <td>{log.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <div className="empty-state">
+              <h3>No replay events logged yet</h3>
+              <p>Click Test Kafka Replay above when FastAPI is running to log an event check.</p>
+            </div>
+          )}
+        </article>
+
+        <article className="sheet">
+          <div className="sheet-header">
+            <div className="sheet-title-group">
+              <h2>Fleet Simulation Persistence Log</h2>
+              <p className="sheet-caption">
+                Recent dispatch optimization runs saved from Fleet Optimization.
+              </p>
+            </div>
+          </div>
+          {activityLogs.fleetSimulations?.length ? (
+            <div className="table-wrap">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Batch</th>
+                    <th>Borough</th>
+                    <th>Window</th>
+                    <th className="num">Taxis</th>
+                    <th className="num">Reduction</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {activityLogs.fleetSimulations.slice(0, 5).map((sim) => (
+                    <tr key={sim.id}>
+                      <td className="mono-code">#{sim.id}</td>
+                      <td>{sim.borough}</td>
+                      <td>{sim.timeWindow}</td>
+                      <td className="num">{sim.reallocatedTaxis}</td>
+                      <td className="num">{sim.imbalanceReductionPct}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <div className="empty-state">
+              <h3>No fleet simulations saved yet</h3>
+              <p>Submit a dispatch plan in Fleet Optimization to persist a batch here.</p>
             </div>
           )}
         </article>

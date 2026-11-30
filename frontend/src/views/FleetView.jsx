@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Info } from 'lucide-react';
 import {
   Bar,
@@ -9,7 +9,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { probeEndpoint } from '../api/client';
+import { fetchWithFallback, probeEndpoint } from '../api/client';
 import NycZoneMap from '../components/NycZoneMap';
 import SourceBanner from '../components/SourceBanner';
 import { buildFleetOptimizationPreview } from '../data/previewData';
@@ -24,18 +24,45 @@ export default function FleetView({
   const [horizonHours, setHorizonHours] = useState(1);
   const [maxDistanceKm, setMaxDistanceKm] = useState(6.5);
   const [minImbalance, setMinImbalance] = useState(15);
+  const [fleetState, setFleetState] = useState({ data: null, probe: null });
   const [dispatchProbe, setDispatchProbe] = useState(null);
   const [simulating, setSimulating] = useState(false);
 
-  const fleetData = useMemo(
-    () =>
-      buildFleetOptimizationPreview(filters, {
-        horizonHours,
-        maxDistanceKm,
-        minImbalance,
-      }),
-    [filters, horizonHours, maxDistanceKm, minImbalance]
-  );
+  useEffect(() => {
+    let active = true;
+    const query = new URLSearchParams({
+      borough: filters.borough,
+      window: filters.timeWindow,
+      weather: filters.weather,
+      horizon_hours: String(horizonHours),
+      max_distance_km: String(maxDistanceKm),
+      min_imbalance: String(minImbalance),
+    }).toString();
+
+    fetchWithFallback(
+      `/fleet/recommendations?${query}`,
+      () =>
+        buildFleetOptimizationPreview(filters, {
+          horizonHours,
+          maxDistanceKm,
+          minImbalance,
+        })
+    ).then((res) => {
+      if (active) setFleetState({ data: res.payload, probe: res });
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [filters, horizonHours, maxDistanceKm, minImbalance]);
+
+  const fleetData =
+    fleetState.data ||
+    buildFleetOptimizationPreview(filters, {
+      horizonHours,
+      maxDistanceKm,
+      minImbalance,
+    });
 
   const chartRows = useMemo(
     () =>
@@ -51,6 +78,9 @@ export default function FleetView({
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: {
+        borough: filters.borough,
+        time_window: filters.timeWindow,
+        weather: filters.weather,
         horizon_hours: horizonHours,
         max_distance_km: maxDistanceKm,
         min_imbalance: minImbalance,
@@ -64,7 +94,7 @@ export default function FleetView({
     <>
       <SourceBanner
         endpointPath="/fleet/recommendations"
-        probeState={probeState}
+        probeState={fleetState.probe || probeState}
         fallbackNote="computing rule-based repositioning recommendations locally on estimated zone supply."
         onInspectConnections={onInspectConnections}
       />
@@ -206,14 +236,14 @@ export default function FleetView({
               {dispatchProbe && !dispatchProbe.connected
                 ? 'Nothing was sent: POST /api/v1/fleet/recommendations/simulate is not connected yet.'
                 : dispatchProbe && dispatchProbe.connected
-                ? `Backend persisted dispatch batch (${dispatchProbe.latencyMs} ms).`
+                ? `Saved dispatch batch #${dispatchProbe.data?.simulationId || 'live'} to relational storage (${dispatchProbe.latencyMs} ms).`
                 : 'Adjust constraints above to recalculate candidate pairings.'}
             </p>
           </div>
 
           <div className="chart-box">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={chartRows} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+            <ResponsiveContainer width="100%" height={290} minWidth={260}>
+              <BarChart data={chartRows} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
                 <CartesianGrid stroke="var(--color-rule)" vertical={false} />
                 <XAxis
                   dataKey="LocationID"

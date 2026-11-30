@@ -8,7 +8,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { probeEndpoint } from '../api/client';
+import { fetchWithFallback, probeEndpoint } from '../api/client';
 import SourceBanner from '../components/SourceBanner';
 import { buildForecastPreview } from '../data/previewData';
 
@@ -35,6 +35,7 @@ export default function ForecastView({
   const [weather, setWeather] = useState('clear');
   const [eventType, setEventType] = useState('none');
   const [model, setModel] = useState('xgboost');
+  const [forecastState, setForecastState] = useState({ data: null, probe: null });
   const [predictProbe, setPredictProbe] = useState(null);
   const [predicting, setPredicting] = useState(false);
 
@@ -42,19 +43,38 @@ export default function ForecastView({
     if (selectedZoneId) setZoneId(Number(selectedZoneId));
   }, [selectedZoneId]);
 
-  const previewResult = buildForecastPreview({
-    zoneId,
-    dayOfWeek,
-    hour,
-    weather,
-    eventType,
-    model,
-  });
+  useEffect(() => {
+    let active = true;
+    const query = new URLSearchParams({
+      zone_id: String(zoneId),
+      day_of_week: dayOfWeek,
+      hour: String(hour),
+      weather,
+      event_type: eventType,
+      model,
+    }).toString();
+
+    fetchWithFallback(
+      `/demand/forecast?${query}`,
+      () => buildForecastPreview({ zoneId, dayOfWeek, hour, weather, eventType, model })
+    ).then((res) => {
+      if (active) {
+        setForecastState({ data: res.payload, probe: res });
+        setPredictProbe(null);
+      }
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [zoneId, dayOfWeek, hour, weather, eventType, model]);
 
   const activeResult =
     predictProbe && predictProbe.connected && predictProbe.data
-      ? { ...previewResult, ...predictProbe.data, isPreview: false }
-      : previewResult;
+      ? predictProbe.data
+      : forecastState.data || buildForecastPreview({ zoneId, dayOfWeek, hour, weather, eventType, model });
+
+  const bannerProbe = predictProbe || forecastState.probe || probeState;
 
   async function handleRunPrediction(e) {
     e.preventDefault();
@@ -62,7 +82,14 @@ export default function ForecastView({
     const res = await probeEndpoint('/demand/predict', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: { zone_id: Number(zoneId), day_of_week: dayOfWeek, hour: Number(hour), weather, event_type: eventType, model },
+      body: {
+        zone_id: Number(zoneId),
+        day_of_week: dayOfWeek,
+        hour: Number(hour),
+        weather,
+        event_type: eventType,
+        model,
+      },
     });
     setPredictProbe(res);
     setPredicting(false);
@@ -72,7 +99,7 @@ export default function ForecastView({
     <>
       <SourceBanner
         endpointPath="/demand/forecast"
-        probeState={predictProbe || probeState}
+        probeState={bannerProbe}
         fallbackNote="using local demand curve preview until XGBoost and Random Forest artifacts are served by FastAPI."
         onInspectConnections={onInspectConnections}
       />
@@ -200,7 +227,6 @@ export default function ForecastView({
               >
                 <option value="xgboost">XGBoost Regressor</option>
                 <option value="random_forest">Random Forest Regressor</option>
-                <option value="lstm">LSTM Sequence (Optional)</option>
                 <option value="baseline">Historical Zone-Hour Baseline</option>
               </select>
             </div>
@@ -214,7 +240,9 @@ export default function ForecastView({
                 ? 'POST /api/v1/demand/predict is not connected yet. Values below come from the local preview estimator.'
                 : predictProbe && predictProbe.connected
                 ? `Live inference returned by FastAPI (${predictProbe.source}) in ${predictProbe.latencyMs} ms.`
-                : 'Preview updates automatically. Click Query Live ML Prediction to test POST /api/v1/demand/predict.'}
+                : activeResult.isPreview
+                ? 'Preview updates automatically. Click Query Live ML Prediction to test POST /api/v1/demand/predict.'
+                : `Connected to trained ${model.toUpperCase()} model via FastAPI.`}
             </p>
           </form>
 
@@ -265,8 +293,8 @@ export default function ForecastView({
           </div>
 
           <div className="chart-box-tall">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={activeResult.series24h} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
+            <ResponsiveContainer width="100%" height={330} minWidth={260}>
+              <LineChart data={activeResult.series24h} margin={{ top: 8, right: 20, left: 0, bottom: 0 }}>
                 <CartesianGrid stroke="var(--color-rule)" vertical={false} />
                 <XAxis
                   dataKey="hourLabel"
@@ -338,11 +366,11 @@ export default function ForecastView({
                     <td>{b.model}</td>
                     <td className="num">{b.mae}</td>
                     <td className="num">{b.rmse}</td>
-                    <td className="num">{b.r2.toFixed(3)}</td>
+                    <td className="num">{Number(b.r2).toFixed(4)}</td>
                     <td className="num">{b.latencyMs} ms</td>
                     <td>
                       <span className={`badge ${activeResult.isPreview ? 'is-preview' : 'is-connected'}`}>
-                        {activeResult.isPreview ? b.status : 'Loaded in FastAPI'}
+                        {b.status}
                       </span>
                     </td>
                   </tr>
