@@ -11,9 +11,11 @@ The project is built phase by phase, with explicit connection diagnostics inside
 | Phase | Scope | Status | Connected in UI? |
 | --- | --- | --- | --- |
 | **Phase 1** | Apple-themed React + Vite dashboard, 263-zone NYC TLC GeoJSON map, Recharts analytics, live HTTP probe layer | **Complete** | **Connected** (`http://127.0.0.1:5173`) |
-| **Phase 2** | Multi-source data ingestion (NYC Yellow Taxi, Weather, Traffic, Events) + PySpark cleaning, spatial join, and Parquet warehouse | **In Progress** | Pending Phase 4 FastAPI |
-| **Phase 3** | ML Engine: Demand prediction (Random Forest, XGBoost, optional LSTM), traffic estimation, Isolation Forest anomalies, rule-based fleet optimizer | **Planned** | Pending |
-| **Phase 4** | FastAPI REST API, PostgreSQL / relational persistence, and Apache Kafka historical replay topics wired live to React | **Planned** | Pending |
+| **Phase 2** | Multi-source data ingestion (NYC Yellow Taxi, Weather, Traffic, Events) + PySpark cleaning, spatial join, and Parquet warehouse | **Complete** | **Connected** (`2.68M` cleaned trips) |
+| **Phase 3** | ML Engine: Demand prediction (XGBoost `R²=0.9663`, Random Forest `R²=0.9617`, Baseline, optional LSTM), traffic estimation, Isolation Forest anomalies, fleet optimizer | **Complete** | **Connected** via FastAPI |
+| **Phase 4** | FastAPI REST API (`:8000`), SQLAlchemy relational persistence (`SQLite mobility.db` / PostgreSQL), and Apache Kafka historical replay client | **Complete** | **Connected** (`6/6 APIs`; Kafka broker probe live) |
+| **Phase 5** | Kafka consumer, relational activity logs UI, `docker-compose.yml` (`Postgres + Kafka`), `pytest` suite, exploratory Jupyter notebook, and `scripts/start_all.ps1` | **Complete** | **Connected & Verified** |
+| **Phase 6** | System-wide bug hunt, Pydantic/Query validation bounds, low-volume zone fallback fix, UI empty states, and exhaustive `docs/` codebase reference | **Complete** | **Verified Live** |
 
 > **Important Scope Note on Taxi Supply:** NYC Yellow Taxi trip records do not provide a real-time fleet GPS telemetry feed. Available taxi supply is estimated from historical drop-off cadence and turnover intervals and is explicitly labeled as **Estimated Supply** throughout the platform.
 
@@ -72,6 +74,21 @@ npm run dev
 ```
 
 Open `http://127.0.0.1:5173/`.
+
+### Running Phase 2 Data Ingestion & PySpark Pipeline
+
+```bash
+# 1. Collect raw NYC Yellow Taxi (Jan 2024), Weather, Zones, Events & Traffic Baselines
+python -m backend.ingestion.collect_datasets
+
+# 2. Run PySpark cleaning, multi-source joins, and spatial/temporal aggregations
+python -m backend.spark_pipeline.process_mobility
+```
+
+Latest verified PySpark `4.3.0` execution summary (`data/processed/pipeline_audit.json`):
+- **Raw records read:** `2,964,624` NYC Yellow Taxi trips
+- **Cleaned records retained:** `2,684,089` (`90.54%`; filtered `280,535` invalid records)
+- **Generated Parquet tables:** `zone_hourly_demand.parquet` (`66,907` rows), `zone_summary.parquet` (`263` rows), `hourly_profile.parquet` (`210` rows), `borough_summary.parquet` (`6` rows), `od_corridors.parquet` (`100` rows), `traffic_hourly.parquet` (`375` rows).
 
 ### Verification Commands
 
